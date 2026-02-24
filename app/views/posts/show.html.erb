@@ -5,6 +5,33 @@
  <p>
   <strong>Likes:</strong> <%= @post.likes.count %>
 </p>
+
+    <% if @post.likes.exists?(user: current_user) %>
+      <%= button_to "Unlike 💔", post_like_path(@post, @post.likes.find_by(user: current_user)), method: :delete %>
+    <% else %>
+      <%= button_to "Like ❤️", post_likes_path(@post), method: :post %>
+    <% end %> 
+<h3>Comments</h3>
+
+<%= form_with(model: [@post, Comment.new]) do |f| %>
+  <div>
+    <%= f.text_area :content, placeholder: "Write a comment..." %>
+  </div>
+  <div>
+    <%= f.submit "Add Comment" %>
+  </div>
+<% end %>
+
+<% @post.comments.each do |comment| %>
+  <p>
+    <strong><%= comment.user&.email || "Anonymous" %>:</strong>
+    <%= comment.content %>
+    <% if comment.user == current_user %>
+      <%= button_to "Delete", post_comment_path(@post, comment), method: :delete %>
+    <% end %>
+  </p>
+<% end %>
+
 <div>
   <% if user_signed_in? && @post.owned_by?(current_user) %>
     <%= link_to "Edit this post", edit_post_path(@post) %> |

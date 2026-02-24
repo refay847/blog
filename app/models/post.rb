@@ -4,4 +4,5 @@ class Post < ApplicationRecord
         self.user == user
     end
     has_many :likes, dependent: :destroy
+    has_many :comments, dependent: :destroy
 end

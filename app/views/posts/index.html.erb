@@ -13,7 +13,18 @@
       <%= button_to "Unlike 💔", post_like_path(post, post.likes.find_by(user: current_user)), method: :delete %>
     <% else %>
       <%= button_to "Like ❤️", post_likes_path(post), method: :post %>
-    <% end %>
+    <% end %>    
+
+    <h3>Comments : <%= post.comments.count %></h3>
+      <%= form_with(model: [post, Comment.new]) do |f| %>
+  <div>
+    <%= f.text_area :content, placeholder: "Write a comment..." %>
+  </div>
+  <div>
+    <%= f.submit "Add Comment" %>
+  </div>
+<% end %>
+
     <p>
       <%= link_to "Show this post", post %>
     </p>
