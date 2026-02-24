@@ -1,0 +1,20 @@
+<h1><%= @user.email %>'s Profile</h1>
+
+<h2>Your Posts</h2>
+
+<% if @posts.any? %>
+  <ul>
+    <% @posts.each do |post| %>
+      <li>
+        <%= link_to post.title, post_path(post) %>
+        <small>(<%= post.created_at.strftime("%b %d, %Y") %>)</small>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You haven't created any posts yet.</p>
+<% end %>
+
+<%= link_to "Create a new post", new_post_path %>
+<br>
+<%= link_to "Back to posts", posts_path %>
