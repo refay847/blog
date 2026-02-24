@@ -175,3 +175,30 @@ a {
 a:hover {
   text-decoration: underline;
 }
+
+
+
+
+
+
+
+
+
+.post-card {
+  background: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border: 1px solid #eee;
+}
+
+#posts {
+  max-width: 600px;
+  margin: auto;
+}
+
+.post-content {
+  word-wrap: break-all;
+  overflow-wrap: break-word;
+}

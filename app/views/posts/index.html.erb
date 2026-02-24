@@ -3,32 +3,38 @@
 <% content_for :title, "Posts" %>
 
 <h1>Posts</h1>
-
 <div id="posts">
-  <% @posts.each do |post| %>
+<% @posts.each do |post| %>
+  <div class="post-card">
     <%= render post %>
-    <p>Likes: <%= post.likes.count %></p>
+    
+    <div class="flex flex-wrap">
+      <p>Likes: <%= post.likes.count %></p>
 
-    <% if post.likes.exists?(user: current_user) %>
-      <%= button_to "Unlike 💔", post_like_path(post, post.likes.find_by(user: current_user)), method: :delete %>
-    <% else %>
-      <%= button_to "Like ❤️", post_likes_path(post), method: :post %>
-    <% end %>    
+      <% if post.likes.exists?(user: current_user) %>
+        <%= button_to "Unlike 💔", post_like_path(post, post.likes.find_by(user: current_user)), method: :delete %>
+      <% else %>
+        <%= button_to "Like ❤️", post_likes_path(post), method: :post %>
+      <% end %>    
+    </div>
 
-    <h3>Comments : <%= post.comments.count %></h3>
+    <div class="comments-section">
+      <h3>Comments: <%= post.comments.count %></h3>
       <%= form_with(model: [post, Comment.new]) do |f| %>
-  <div>
-    <%= f.text_area :content, placeholder: "Write a comment..." %>
-  </div>
-  <div>
-    <%= f.submit "Add Comment" %>
-  </div>
-<% end %>
+        <div>
+          <%= f.text_area :content, placeholder: "Write a comment...", rows: 2 %>
+        </div>
+        <div>
+          <%= f.submit "Add Comment" %>
+        </div>
+      <% end %>
+    </div>
 
     <p>
       <%= link_to "Show this post", post %>
     </p>
     <hr>
+    </div>
   <% end %>
 </div>
 

@@ -1,6 +1,9 @@
 <p style="color: green"><%= notice %></p>
+  <div class="post-card">
 
 <%= render @post %>
+</div>
+  <div class="post-card">
 
  <p>
   <strong>Likes:</strong> <%= @post.likes.count %>
@@ -11,26 +14,41 @@
     <% else %>
       <%= button_to "Like ❤️", post_likes_path(@post), method: :post %>
     <% end %> 
-<h3>Comments</h3>
+    </div>
 
-<%= form_with(model: [@post, Comment.new]) do |f| %>
-  <div>
-    <%= f.text_area :content, placeholder: "Write a comment..." %>
-  </div>
-  <div>
-    <%= f.submit "Add Comment" %>
-  </div>
-<% end %>
+<!-- Wrap the comments section -->
 
-<% @post.comments.each do |comment| %>
-  <p>
-    <strong><%= comment.user&.email || "Anonymous" %>:</strong>
-    <%= comment.content %>
-    <% if comment.user == current_user %>
-      <%= button_to "Delete", post_comment_path(@post, comment), method: :delete %>
-    <% end %>
-  </p>
-<% end %>
+  <div class="post-card">
+
+<div class="comments-section">
+  <h2>Comments : <%= @post.comments.count %></h2>
+
+        <%= form_with(model: [@post, Comment.new]) do |f| %>
+        <div>
+          <%= f.text_area :content, placeholder: "Write a comment...", rows: 2 %>
+        </div>
+        <div>
+          <%= f.submit "Add Comment" %>
+        </div>
+      <% end %>
+      <hr>
+
+  <% @post.comments.each do |comment| %>
+    <div class="comment">
+      <p>
+      <div class="post-content">
+        <strong><%= comment.user&.email || "Anonymous" %>:</strong>
+        <%= comment.content %>
+        </div>
+        <% if comment.user == current_user %>
+          <%= button_to "Delete", post_comment_path(@post, comment), method: :delete %>
+        <% end %>
+      </p>
+    </div>
+    <hr>
+  <% end %>
+</div>
+</div>
 
 <div>
   <% if user_signed_in? && @post.owned_by?(current_user) %>
