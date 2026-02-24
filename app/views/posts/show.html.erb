@@ -8,5 +8,8 @@
   <% end %>
   <%= link_to "Back to posts", posts_path %>
 
-  <%= button_to "Destroy this post", @post, method: :delete %>
+
+  <% if user_signed_in? && @post.owned_by?(current_user) %>
+    <%= button_to "Destroy this post", @post, method: :delete %>
+  <% end %>
 </div>
